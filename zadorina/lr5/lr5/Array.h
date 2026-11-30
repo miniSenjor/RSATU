@@ -42,17 +42,30 @@ public:
         return *this;
     }
 
-    friend Array operator*(const Array& l, const Array& r) {
+    friend T operator*(const Array& l, const Array& r) {
         if (l.n != r.n)
-            throw "У массивов разная длина";
+            throw "У векторов разная длина";
         Array tmp(l.n);
         for (int i = 0; i < l.n; i++)
             tmp.array[i] = l.array[i] * r.array[i];
+        T sum = tmp.array[0];
+        for (int i = 1; i < l.n; i++)
+            sum += tmp.array[i];
+
+        return sum;
+    }
+    friend Array<T> operator+(const Array& l, const Array& r) {
+        if (l.n != r.n)
+            throw "У векторов разная длина";
+        Array tmp(l.n);
+        for (int i = 0; i < l.n; i++)
+            tmp.array[i] = l.array[i] + r.array[i];
+
         return tmp;
     }
     friend bool operator==(const Array& l, const Array& r) {
         if (l.n != r.n)
-            throw "У массивов разная длина";
+            throw "У векторов разная длина";
         for (int i = 0; i < l.n; i++)
             if (l.array[i] != r.array[i])
                 return false;

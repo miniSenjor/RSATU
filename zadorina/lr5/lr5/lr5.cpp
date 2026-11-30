@@ -13,6 +13,18 @@ struct complex {
         c.im = x.re * y.im + x.im * y.re;
         return c;
     }
+    friend complex operator+(const complex& x, const complex& y) {
+        complex c;
+        c.re = x.re + y.re;
+        c.im = x.im + y.im;
+        return c;
+    }
+    friend complex operator+=(const complex& x, const complex& y) {
+        complex c;
+        c.re = x.re + y.re;
+        c.im = x.im + y.im;
+        return c;
+    }
     friend bool operator==(const complex& x, const complex& y) {
         if (x.re == y.re && x.im == y.im)
             return true;
@@ -30,12 +42,12 @@ struct complex {
 };
 
 Array<complex> InputArray(const string& name) {
-    int n;
-    cout << "Введите кол-во элементов массива " << name << " = ";
-    cin >> n;
-    if (n <= 0) {
-        cout << "Количество должно быть положительным. Создаётся пустой массив.\n";
-        return Array<complex>(0);
+    int n = 0;
+    while (n <= 0) {
+        cout << "Введите кол-во элементов вектор " << name << " = ";
+        cin >> n;
+        if (n <= 0)
+            cout << "Количество должно быть > 0\n";
     }
 
     complex* ar = new complex[n];
@@ -63,26 +75,27 @@ int main() {
     fArray1.Print();
     fArray2.Print();
     if (fArray1 == fArray2)
-        cout << "Массивы равны" << endl;
+        cout << "Вектора равны" << endl;
     else
-        cout << "Массивы не равны" << endl;
+        cout << "Вектора не равны" << endl;
 
-    Array<int> res = intArray1 * intArray2;
+    int res = intArray1 * intArray2;
     intArray1.Print();
     cout << "*" << endl;
     intArray2.Print();
     cout << "=" << endl;
-    res.Print();
+    cout << res << endl;
 
     Array<complex> a1 = InputArray("1");
     Array<complex> a2 = InputArray("2");
 
     while (true) {
-        cout << " 1 - Сравнить массивы\n"
-            << " 2 - Умножить массивы поэлементно\n"
-            << " 3 - Ввести новые значения массива 1\n"
-            << " 4 - Ввести новые значения массива 2\n"
-            << " 5 - Вывести массивы\n"
+        cout << " 1 - Сравнить вектора\n"
+            << " 2 - Скалярное произведение\n"
+            << " 3 - Сложить вектора\n"
+            << " 4 - Ввести новые значения вектора 1\n"
+            << " 5 - Ввести новые значения вектора 2\n"
+            << " 6 - Вывести вектора\n"
             << " 0 - Выход\n"
             << "Выбор: ";
 
@@ -99,27 +112,32 @@ int main() {
                 if (a1 == a2)
                     cout << "Массивы равны\n";
                 else
-                    cout << "Массивы не равны\n";
+                    cout << "Вектора не равны\n";
                 break;
 
             case 2: {
-                Array<complex> c = a1 * a2;
+                complex c = a1 * a2;
+                cout << "Результат: ";
+                cout << c << endl;
+                break;
+            }
+            case 3: {
+                Array<complex> c = a1 + a2;
                 cout << "Результат: ";
                 c.Print();
                 break;
             }
-
-            case 3:
+            case 4:
                 a1 = InputArray("1");
                 break;
 
-            case 4:
+            case 5:
                 a2 = InputArray("2");
                 break;
 
-            case 5:
-                cout << "Массив 1: "; a1.Print();
-                cout << "Массив 2: "; a2.Print();
+            case 6:
+                cout << "Вектор 1: "; a1.Print();
+                cout << "Вектор 2: "; a2.Print();
                 break;
 
             case 0:

@@ -5,8 +5,6 @@
 Matrix::Matrix() {
     n = 0; m = 0;
     mas = new float* [n];
-    for (int i = 0; i < n; i++)
-        mas[i] = new float[m];
 }
 Matrix::Matrix(int a, int b) {
     n = a; m = b;
@@ -91,7 +89,6 @@ Matrix operator*(const Matrix& l, const Matrix& r)
 Matrix operator*(const Matrix& l, int x)
 {
     Matrix tmp(l.n, l.m);
-    int s;
     for (int i = 0; i < l.n; i++)
         for (int j = 0; j < l.m; j++)
             tmp.mas[i][j] = l.mas[i][j] * x;
