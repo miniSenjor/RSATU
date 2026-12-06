@@ -2,7 +2,7 @@
 #include <fstream>
 #include <vector>
 #include <string>
-#include "TPerson"
+#include "TPerson.h"
 
 using namespace std;
 
