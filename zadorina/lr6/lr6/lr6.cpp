@@ -12,13 +12,12 @@ using namespace std;
 int main()
 {
 	SetConsoleOutputCP(1251);
+    SetConsoleCP(1251);
 	string fileName;
 
     WordDictionary myDict;
 	while (true) {
 		cout << "Введите название файла ";
-		//cin.ignore();
-		//getline(cin, fileName);
         cin >> fileName;
         try {
             myDict.loadFromFile(fileName);
@@ -58,12 +57,12 @@ int main()
             }
             case 2: {
                 int sort1 = 0, sort2 = 0;
-                while (sort1 < 1 && sort1 > 2) {
-                    cout << "Сортировка 1 - по алфавиту \n2 - по частоте";
+                while (sort1 < 1 || sort1 > 2) {
+                    cout << "Сортировка 1 - по алфавиту 2 - по частоте\n";
                     cin >> sort1;
                 }
-                while (sort2 < 1 && sort2 > 2) {
-                    cout << "Сортировка 1 - по возрастанию \n2 - по убыванию";
+                while (sort2 < 1 || sort2 > 2) {
+                    cout << "Сортировка 1 - по возрастанию 2 - по убыванию\n";
                     cin >> sort2;
                 }
                 myDict.sortAndPrint(sort1, sort2);

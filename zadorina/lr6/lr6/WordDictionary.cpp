@@ -1,6 +1,16 @@
 #include "WordDictionary.h"
 #include <iostream>
 
+bool WordDictionary::isLetter(char c) {
+    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return true;
+
+    unsigned char uc = static_cast<unsigned char>(c);
+    // А-Я (192-223), а-я (224-255), а также Ё (168) и ё (184)
+    if ((uc >= 192 && uc <= 255) || uc == 168 || uc == 184) return true;
+
+    return false;
+}
+
 void WordDictionary::loadFromFile(const string& filename) {
     ifstream file(filename);
     if (!file.is_open()) {
@@ -10,7 +20,15 @@ void WordDictionary::loadFromFile(const string& filename) {
     dict.clear();
     string word;
     while (file >> word) {
-        dict[word]++;
+        string filtered;
+        for (char c : word) {
+            if (isLetter(c)) {
+                filtered += c;
+            }
+        }
+        if (!filtered.empty()) {
+            dict[filtered]++;
+        }
     }
     file.close();
 }
@@ -29,9 +47,8 @@ void WordDictionary::sortAndPrint(int criteria, int order) const {
 
     vector<pair<string, int>> vec(dict.begin(), dict.end());
 
-    if (criteria == 1) { // По алфавиту
+    if (criteria == 1) {
         if (order == 1) {
-            // map уже хранит элементы в алфавитном порядке по возрастанию
         }
         else {
             sort(vec.begin(), vec.end(), [](const auto& a, const auto& b) {
@@ -39,12 +56,12 @@ void WordDictionary::sortAndPrint(int criteria, int order) const {
                 });
         }
     }
-    else { // По частоте
+    else {
         sort(vec.begin(), vec.end(), [order](const auto& a, const auto& b) {
             if (a.second != b.second) {
                 return (order == 1) ? (a.second < b.second) : (a.second > b.second);
             }
-            return a.first < b.first; // Если частоты равны, сортируем по алфавиту
+            return a.first < b.first;
             });
     }
 
@@ -53,7 +70,6 @@ void WordDictionary::sortAndPrint(int criteria, int order) const {
     }
 }
 
-// 3. Вывод словаря (с пагинацией)
 void WordDictionary::printDictionary() const {
     if (dict.empty()) {
         cout << "Словарь пуст.\n";
@@ -73,7 +89,7 @@ void WordDictionary::printDictionary() const {
     }
 }
 
-// 4. Самое частое слово
+//Самое частое слово
 void WordDictionary::printMostFrequent() const {
     if (dict.empty()) {
         cout << "Словарь пустой.\n";
@@ -92,7 +108,7 @@ void WordDictionary::printMostFrequent() const {
     cout << "Самое частое слово: " << maxWord << " (встречается " << maxCount << " раз)\n";
 }
 
-// 5. Самые редкие слова
+//Самые редкие слова
 void WordDictionary::printRarest() const {
     if (dict.empty()) {
         cout << "Словарь пустой.\n";
@@ -100,7 +116,6 @@ void WordDictionary::printRarest() const {
     }
 
     int minCount = INT_MAX;
-    // Сначала находим минимальную частоту
     for (const auto& p : dict) {
         if (p.second < minCount) {
             minCount = p.second;
@@ -115,7 +130,7 @@ void WordDictionary::printRarest() const {
     }
 }
 
-// 6. Вывод слов на букву
+//Вывод слов на букву
 void WordDictionary::printWordsByLetter(char c) const {
     bool hasWord = false;
     for (const auto& p : dict) {
