@@ -124,6 +124,19 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="lr3.cpp" />
+    <ClCompile Include="TDat.cpp" />
+    <ClCompile Include="TDatLinInt.cpp" />
+    <ClCompile Include="TDatLinIntZ.cpp" />
+    <ClCompile Include="TDatSplInt.cpp" />
+    <ClCompile Include="TDatSplIntZ.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="IStorage.h" />
+    <ClInclude Include="TDat.h" />
+    <ClInclude Include="TDatLinInt.h" />
+    <ClInclude Include="TDatLinIntZ.h" />
+    <ClInclude Include="TDatSplInt.h" />
+    <ClInclude Include="TDatSplIntZ.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
